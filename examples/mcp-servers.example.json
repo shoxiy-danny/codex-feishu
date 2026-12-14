@@ -1,0 +1,13 @@
+[
+  {
+    "name": "my-docs-mcp",
+    "type": "http",
+    "url": "https://mcp.example.com/mcp",
+    "headers": [
+      {
+        "name": "Authorization",
+        "value": "Bearer YOUR_TOKEN_HERE"
+      }
+    ]
+  }
+]

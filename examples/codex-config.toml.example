@@ -1,0 +1,21 @@
+# Example `~/.codex/config.toml` for `codex-feishu` (recommended permissions: chmod 600)
+# Run `npm run setup:codex` to generate this file + `~/.codex/rules/guard.rules` automatically.
+
+approval_policy = "on-request"
+approvals_reviewer = "user"
+default_permissions = "full-guarded"
+cli_auth_credentials_store = "file"
+
+[permissions.full-guarded.filesystem]
+"/" = "write"
+
+[permissions.full-guarded.network]
+enabled = true
+
+# Optional: add global MCP servers natively loaded by Codex
+# [mcp_servers.my-browser]
+# url = "http://127.0.0.1:19002/mcp"
+#
+# [mcp_servers.my-docs]
+# url = "https://mcp.example.com/mcp"
+# http_headers = { Authorization = "Bearer YOUR_TOKEN_HERE" }

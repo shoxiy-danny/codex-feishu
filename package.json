@@ -1,0 +1,33 @@
+{
+  "name": "codex-feishu",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Headless Feishu / Lark bridge for OpenAI Codex over official ACP stdio (@agentclientprotocol/codex-acp) — in-chat /login device auth, Schema 2.0 cards, native _session/steering, 0ms quota HUD, guard approvals & multi-bot.",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "codex-acp",
+    "acp",
+    "agent-client-protocol",
+    "feishu",
+    "lark",
+    "ai-agent",
+    "personal-agent",
+    "headless",
+    "bot"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/guard-smoke.mjs && node test/outbound-smoke.mjs && node --test test/continue-file.test.mjs test/progress.test.mjs test/cards-2.0.test.mjs test/enhancements.test.mjs test/multibot.test.mjs test/ask.test.mjs test/codex-acp.test.mjs",
+    "setup:codex": "node scripts/setup-codex.mjs",
+    "install:service": "bash scripts/install-service.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "^2.14.1",
+    "@larksuiteoapi/node-sdk": "^1.77.0"
+  }
+}
