@@ -17,6 +17,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Multi-bot single-process isolation**: Host 1–4 independent Feishu / Lark apps per bridge with `appId::chatId` isolation and paginated anti-hijack `/resume`.
 - **Built-in loopback outbound MCP server**: `127.0.0.1` ephemeral-port Streamable HTTP MCP with per-boot 256-bit Bearer token, `OutboundRouteMatcher`, and full 4-boolean MCP Tool Annotations on `send_file`, `rename_session`, and `buzz_user`.
 - **Shell-free process lock & orphan cleanup**: Native `O_EXCL` PID lock (`process.kill(pid, 0)`), Linux `/proc` orphan `codex-acp` cleanup with shell-free `execFileSync('ps', ...)` fallback on non-Linux platforms, detached self-restart (`scripts/restart-bridge.sh`), and one-command Linux `systemd` / macOS `LaunchAgent` installer (`npm run install:service`).
-- **CI, security & open-source governance**: GitHub Actions CI matrix (Node 20 & 22), 226 automated tests, `SECURITY.md`, `CONTRIBUTING.md`, Issue/PR templates, M8ven Verified Publisher badge, and `1280×640` Social Preview assets.
+- **CI, security & open-source governance**: GitHub Actions CI matrix (Node 22 & 24), 226 automated tests, `SECURITY.md`, `CONTRIBUTING.md`, Issue/PR templates, M8ven Verified Publisher badge, and `1280×640` Social Preview assets.
 
 [1.0.0]: https://github.com/shoxiy-danny/codex-feishu/releases/tag/v1.0.0

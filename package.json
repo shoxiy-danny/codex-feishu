@@ -29,7 +29,7 @@
     "install:service": "bash scripts/install-service.sh"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "dependencies": {
     "@agentclientprotocol/codex-acp": "^2.14.1",
