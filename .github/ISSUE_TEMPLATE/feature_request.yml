@@ -1,0 +1,44 @@
+name: Feature Request
+description: Propose a new capability or enhancement / 提交新功能或改进建议
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use Case & Problem / 使用场景与痛点
+      description: Describe the workflow you want to improve and why it matters.
+      placeholder: "When running Codex on my VPS from Feishu/Lark, I need..."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: area
+    attributes:
+      label: Target Area / 涉及模块
+      options:
+        - label: Feishu / Lark Schema 2.0 Cards
+        - label: Slash Commands (/model, /effort, /usage, etc.)
+        - label: Official Codex ACP Integration
+        - label: Dual-Layer Shell Guard
+        - label: Outbound MCP Tools (send_file / rename_session / buzz_user)
+        - label: Deployment / CLI / Documentation
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Expected Behavior / 期望交互或方案
+      description: Describe how you expect the feature to behave.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: pr
+    attributes:
+      label: Would you like to submit a PR? / 是否愿意提交 PR？
+      options:
+        - Yes, I would like to work on a PR
+        - Maybe, with some guidance
+        - No, just sharing the idea
+    validations:
+      required: true

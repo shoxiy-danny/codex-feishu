@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="55%" stop-color="#0F141E"/>
+      <stop offset="100%" stop-color="#141A26"/>
+    </linearGradient>
+    <radialGradient id="glowGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 140) rotate(30) scale(520 340)">
+      <stop offset="0%" stop-color="#F5C451" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F5C451" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 520) rotate(-20) scale(460 320)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="24" y1="0" x2="1256" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E7B1F" stop-opacity="0.2"/>
+      <stop offset="35%" stop-color="#F5C451"/>
+      <stop offset="70%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glowGold)"/>
+  <rect width="1280" height="640" fill="url(#glowEmerald)"/>
+
+  <!-- Outer Frame -->
+  <rect x="24" y="24" width="1232" height="592" rx="22" fill="none" stroke="#242C3D" stroke-width="1.5"/>
+  <rect x="24" y="24" width="1232" height="4" rx="2" fill="url(#goldLine)"/>
+
+  <!-- Left Column: Brand & Value Prop -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <!-- Top Pill -->
+    <rect x="76" y="78" width="328" height="36" rx="18" fill="#1C1810" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1.2"/>
+    <circle cx="98" cy="96" r="5" fill="#F5C451"/>
+    <text x="114" y="101" fill="#F5C451" font-size="13.5" font-weight="700" letter-spacing="1.2">OFFICIAL CODEX ACP · STDIO</text>
+
+    <!-- Repo Title -->
+    <text x="74" y="194" fill="#FFFFFF" font-size="72" font-weight="800" letter-spacing="-1.5">codex-feishu</text>
+
+    <!-- Tagline -->
+    <text x="76" y="250" fill="#E5E7EB" font-size="27" font-weight="600">One VPS + Feishu / Lark =</text>
+    <text x="76" y="290" fill="#F5C451" font-size="27" font-weight="700">Your 24/7 OpenAI Codex Personal Agent</text>
+
+    <!-- Technical Subtitle -->
+    <text x="76" y="338" fill="#9CA3AF" font-size="17.5" font-weight="400">Zero public ports · Zero build step · Native @agentclientprotocol/codex-acp</text>
+
+    <!-- Feature Chips Row 1 -->
+    <g font-size="14.5" font-weight="600">
+      <rect x="76" y="378" width="170" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="161" y="403" fill="#F3F4F6" text-anchor="middle">In-Chat /login</text>
+
+      <rect x="260" y="378" width="176" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="348" y="403" fill="#34D399" text-anchor="middle">0ms Quota HUD</text>
+
+      <rect x="450" y="378" width="194" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="547" y="403" fill="#60A5FA" text-anchor="middle">_session/steering</text>
+    </g>
+
+    <!-- Feature Chips Row 2 -->
+    <g font-size="14.5" font-weight="600">
+      <rect x="76" y="432" width="186" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="169" y="457" fill="#FBBF24" text-anchor="middle">Dual-Layer Guard</text>
+
+      <rect x="276" y="432" width="174" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="363" y="457" fill="#E5E7EB" text-anchor="middle">2 Runtime Deps</text>
+
+      <rect x="464" y="432" width="180" height="40" rx="10" fill="#151C28" stroke="#2D3748"/>
+      <text x="554" y="457" fill="#E5E7EB" text-anchor="middle">220+ Unit Tests</text>
+    </g>
+
+    <!-- Bottom Repo URL -->
+    <text x="76" y="544" fill="#D4AF37" font-size="19" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">github.com/shoxiy-danny/codex-feishu</text>
+    <text x="76" y="572" fill="#6B7280" font-size="14">MIT License · Node 20+ ESM · Linux systemd &amp; macOS LaunchAgent</text>
+  </g>
+
+  <!-- Right Column: Stylized Feishu Schema 2.0 Card Mockup -->
+  <g>
+    <!-- Card Shadow / Body -->
+    <rect x="728" y="84" width="476" height="472" rx="18" fill="#111722" stroke="#2A3448" stroke-width="1.5"/>
+
+    <!-- Card Green Header -->
+    <path d="M 728 102 C 728 92 736 84 746 84 L 1186 84 C 1196 84 1204 92 1204 102 L 1204 142 L 728 142 Z" fill="#0E2E24"/>
+    <line x1="728" y1="142" x2="1204" y2="142" stroke="#10B981" stroke-opacity="0.35" stroke-width="1"/>
+    <circle cx="756" cy="113" r="6" fill="#34D399"/>
+    <text x="774" y="119" fill="#34D399" font-size="16" font-weight="700" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">Done · c54 · 5h-92% wk-88%</text>
+
+    <!-- Collapsible Progress Panel -->
+    <rect x="752" y="162" width="428" height="106" rx="12" fill="#182030" stroke="#263146"/>
+    <text x="770" y="188" fill="#9CA3AF" font-size="13.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">v [c54-xhg 14%]  Done (3)</text>
+
+    <circle cx="776" cy="216" r="4.5" fill="#10B981"/>
+    <text x="790" y="221" fill="#D1D5DB" font-size="13.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">Read src/lock.js &amp; src/guard.js</text>
+
+    <circle cx="776" cy="244" r="4.5" fill="#10B981"/>
+    <text x="790" y="249" fill="#D1D5DB" font-size="13.5" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">Bash: npm test  (220 passed, 0 failed)</text>
+
+    <!-- Clean Prose Section -->
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+      <text x="756" y="302" fill="#F3F4F6" font-size="15.5" font-weight="600">Schema 2.0 Progress &amp; Prose Separated</text>
+      <text x="756" y="328" fill="#9CA3AF" font-size="14">Native steering mid-turn, grouped /model switch,</text>
+      <text x="756" y="350" fill="#9CA3AF" font-size="14">and automatic PDF / file delivery via loopback MCP.</text>
+    </g>
+
+    <!-- Orange Guard Callout -->
+    <rect x="752" y="374" width="428" height="78" rx="12" fill="#231910" stroke="#F59E0B" stroke-opacity="0.65"/>
+    <circle cx="776" cy="402" r="5" fill="#FBBF24"/>
+    <text x="790" y="407" fill="#FBBF24" font-size="14.5" font-weight="700" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Dual-Layer Shell Guard Active</text>
+    <text x="770" y="433" fill="#D1D5DB" font-size="13" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">guard.rules + recursive guard.js (145 tests)</text>
+
+    <!-- Bottom Status Strip inside Card -->
+    <g font-size="12.5" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">
+      <rect x="752" y="474" width="136" height="32" rx="8" fill="#162235" stroke="#2C4263"/>
+      <text x="820" y="495" fill="#93C5FD" text-anchor="middle">MCP send_file</text>
+
+      <rect x="898" y="474" width="136" height="32" rx="8" fill="#1A1F2E" stroke="#363F56"/>
+      <text x="966" y="495" fill="#E5E7EB" text-anchor="middle">Multi-Bot 1-4</text>
+
+      <rect x="1044" y="474" width="136" height="32" rx="8" fill="#122921" stroke="#1F5C45"/>
+      <text x="1112" y="495" fill="#6EE7B7" text-anchor="middle">M8ven Live</text>
+    </g>
+
+    <!-- Footer Caption -->
+    <text x="966" y="538" fill="#6B7280" font-size="12.5" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">Feishu / Lark Schema 2.0 · Official Codex ACP Bridge</text>
+  </g>
+</svg>

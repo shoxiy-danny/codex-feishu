@@ -17,18 +17,21 @@
 
 <p align="center">
 
+[![CI](https://github.com/shoxiy-danny/codex-feishu/actions/workflows/ci.yml/badge.svg)](https://github.com/shoxiy-danny/codex-feishu/actions/workflows/ci.yml)
+[![GitHub Release](https://img.shields.io/github/v/release/shoxiy-danny/codex-feishu?color=D4AF37)](https://github.com/shoxiy-danny/codex-feishu/releases)
 [![M8ven Score](https://m8ven.ai/badge/mcp/shoxiy-danny-codex-feishu-pj2fgn?v=48dc9599e8346d5b6bd452a381c945ec)](https://m8ven.ai/mcp/shoxiy-danny-codex-feishu-pj2fgn?s=readme)
 
 </p>
 
 <p align="center">
+  <strong><a href="#english">English</a></strong> ·
+  <a href="#quick-start">Quick Start</a> ·
   <a href="#中文">中文</a> ·
   <a href="#why">对比</a> ·
   <a href="#who">适合谁</a> ·
   <a href="#highlights">12 大核心卖点</a> ·
   <a href="#quickstart">5 分钟上手</a> ·
-  <a href="#safety">合规与安全</a> ·
-  <a href="#english">English</a>
+  <a href="#safety">合规与安全</a>
 </p>
 
 ---
@@ -176,6 +179,8 @@
 <a id="quickstart"></a>
 ## 5 分钟上手
 
+<!-- TODO: Add 15s real-device GIF: ![Live Demo](assets/demo.gif) -->
+
 ### 1. 前置准备
 - **Node.js 20+**（推荐 22 / 24）
 - **OpenAI ChatGPT Plus / Pro 订阅**（或支持 Codex 的 OpenAI 账号）
@@ -287,6 +292,8 @@ It spawns the official [`@agentclientprotocol/codex-acp`](https://github.com/age
 
 ### Quick Start
 
+<!-- TODO: Add 15s real-device GIF: ![Live Demo](assets/demo.gif) -->
+
 ```bash
 # 1. Clone & install (Node 20+, 2 runtime dependencies)
 git clone https://github.com/shoxiy-danny/codex-feishu.git
@@ -319,6 +326,12 @@ npm run install:service
 | [examples/AGENTS.md](examples/AGENTS.md) | Starter global rules for `~/.codex/AGENTS.md` |
 | [examples/codex-config.toml.example](examples/codex-config.toml.example) | Example `~/.codex/config.toml` with `full-guarded` permissions |
 | [examples/mcp-servers.example.json](examples/mcp-servers.example.json) | Example session-injected ACP MCP servers (standard array headers) |
+
+---
+
+> 如果 `codex-feishu` 帮你用一台普通 VPS 和现有订阅省下了 Mac mini 或高额 API 账单，欢迎点亮右上角 **Star** 支持，或通过 Issue / PR 一起完善它。
+>
+> If `codex-feishu` saves you from buying dedicated hardware or paying steep API bills, consider giving the repo a **Star** — issues and PRs are always welcome.
 
 ### License
 

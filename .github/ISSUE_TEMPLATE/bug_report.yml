@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in codex-feishu / 报告缺陷或异常行为
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check that no secrets (`.env`, `FEISHU_APP_SECRET`, tokens, or private chat content) are included in your logs.
+        请确保脱敏后再粘贴日志，切勿包含密钥或隐私会话内容。
+
+  - type: input
+    id: node-version
+    attributes:
+      label: Node.js Version
+      description: Output of `node -v`
+      placeholder: "e.g. v22.14.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: OS & Deployment Mode / 运行环境
+      options:
+        - Linux (systemd --user)
+        - Linux (foreground / other)
+        - macOS (LaunchAgent)
+        - macOS (foreground / other)
+        - Docker / Container
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Feishu / Lark Domain
+      options:
+        - Feishu (FEISHU_DOMAIN=feishu)
+        - International Lark (FEISHU_DOMAIN=lark)
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      description: What did you do, what did you expect, and what happened instead?
+      placeholder: |
+        1. Start the bridge with ...
+        2. Send `/...` in Feishu
+        3. Expected ... but saw ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Logs / 脱敏日志片段
+      description: Paste relevant lines from `logs/codex-feishu_YYYY-MM-DD.log` or `journalctl --user -u codex-feishu`.
+      render: shell
+    validations:
+      required: false
