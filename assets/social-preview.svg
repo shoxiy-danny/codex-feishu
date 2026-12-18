@@ -77,7 +77,7 @@
 
     <!-- Bottom Repo URL -->
     <text x="76" y="544" fill="#D4AF37" font-size="19" font-weight="600" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace">github.com/shoxiy-danny/codex-feishu</text>
-    <text x="76" y="572" fill="#6B7280" font-size="14">MIT License · Node 20+ ESM · Linux systemd &amp; macOS LaunchAgent</text>
+    <text x="76" y="572" fill="#6B7280" font-size="14">MIT License · Node 22+ ESM · Linux systemd &amp; macOS LaunchAgent</text>
   </g>
 
   <!-- Right Column: Stylized Feishu Schema 2.0 Card Mockup -->

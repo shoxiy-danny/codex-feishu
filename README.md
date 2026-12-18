@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/protocol-Official_Codex_ACP_stdio-3370ff" alt="Codex ACP stdio">
   <img src="https://img.shields.io/badge/UI-Feishu_%2F_Lark_Card_2.0-1ea653" alt="Feishu Card 2.0">
   <img src="https://img.shields.io/badge/deps-2_runtime_deps-0f172a" alt="2 runtime deps">
-  <img src="https://img.shields.io/badge/runtime-Node_20%2B_ESM-339933" alt="Node 20+">
+  <img src="https://img.shields.io/badge/runtime-Node_22%2B_ESM-339933" alt="Node 22+">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
 </p>
 
@@ -46,7 +46,7 @@
 **`codex-feishu`** 在你的主机上直接拉起官方 ACP 适配器 [`@agentclientprotocol/codex-acp`](https://github.com/agentclientprotocol/codex-acp) 驱动原版 `codex app-server`：
 - **不写一行自拼 Agent 循环**：原样继承 OpenAI Codex 旗舰模型（`gpt-5.4-codex`、`gpt-5.4` 等）、动态 `reasoning_effort`、原生 `~/.codex/AGENTS.md`、Skills、MCP 与原生视觉。
 - **无头 VPS 零 SSH 登录**：连首次登录都不用折腾 SSH 端口转发——直接在飞书里发 `/login`，卡片给你一次性设备码和授权链接，手机点一下即完成 ChatGPT 账号绑定。
-- **极致克制、生产就绪**：纯 Node 20+ ESM 零编译，运行时仅 **2 个依赖**（`@larksuiteoapi/node-sdk` + `@agentclientprotocol/codex-acp`），附带 220+ 项自动化单测与 Linux `systemd` / macOS `LaunchAgent` 一键安装脚本。
+- **极致克制、生产就绪**：纯 Node 22+ ESM 零编译，运行时仅 **2 个依赖**（`@larksuiteoapi/node-sdk` + `@agentclientprotocol/codex-acp`），附带 220+ 项自动化单测与 Linux `systemd` / macOS `LaunchAgent` 一键安装脚本。
 
 <p align="center">
   <img src="assets/cards.png" width="100%" alt="Feishu Schema 2.0 Cards: Progress & Zero-Latency Done Quota HUD, In-Chat /login & /usage Quota Panel, Dual-Layer Shell Guard Card, ACP Interactive Ask Card">
@@ -66,7 +66,7 @@
 | **交互提问体验** | 另造重复工具，或长选项被截断、选完消失无法回看 | **原生接住 ACP `elicitation/create`**：背景说明自动内嵌顶部、完整选项左右分栏、原生多选、直接打字回复、收卡留痕保留全部原选项 |
 | **出站发文件与提醒** | 在回复里夹正则魔法标签，容易污染正文 | **内嵌回环 HTTP MCP**（`127.0.0.1` 随机端口 + 256-bit Bearer + `OutboundRouteMatcher` 防多 Bot 串台）原生暴露 `send_file` / `rename_session` / `buzz_user` |
 | **多身份并行** | 一个进程只能挂 1 个机器人 | **单进程 + 单 `codex-acp` 托管 1–4 个独立飞书 Bot**，`appId::chatId` 全链路隔离，`/resume` 8 条分页防跨窗抢占 |
-| **部署与运维成本** | Docker / Redis / 公网反向代理 + TypeScript 编译链 | **纯 Node 20+ ESM 零编译、仅 2 个依赖、无需公网 IP/域名**，5 分钟装成 `systemd` / `LaunchAgent` 7×24 常驻 |
+| **部署与运维成本** | Docker / Redis / 公网反向代理 + TypeScript 编译链 | **纯 Node 22+ ESM 零编译、仅 2 个依赖、无需公网 IP/域名**，5 分钟装成 `systemd` / `LaunchAgent` 7×24 常驻 |
 
 ---
 
@@ -182,7 +182,7 @@
 <!-- TODO: Add 15s real-device GIF: ![Live Demo](assets/demo.gif) -->
 
 ### 1. 前置准备
-- **Node.js 20+**（推荐 22 / 24）
+- **Node.js 22.15+**（推荐 22 / 24 LTS；上游 `@agentclientprotocol/codex-acp` 使用 `node:zlib` `createZstdDecompress`）
 - **OpenAI ChatGPT Plus / Pro 订阅**（或支持 Codex 的 OpenAI 账号）
 - **（可选）`ffmpeg`**：仅当你需要让 Codex 通过 `send_file(voice=true)` 发送飞书语音消息时安装。
 
@@ -295,7 +295,7 @@ It spawns the official [`@agentclientprotocol/codex-acp`](https://github.com/age
 <!-- TODO: Add 15s real-device GIF: ![Live Demo](assets/demo.gif) -->
 
 ```bash
-# 1. Clone & install (Node 20+, 2 runtime dependencies)
+# 1. Clone & install (Node 22.15+ / 24 LTS, 2 runtime dependencies)
 git clone https://github.com/shoxiy-danny/codex-feishu.git
 cd codex-feishu
 npm ci
