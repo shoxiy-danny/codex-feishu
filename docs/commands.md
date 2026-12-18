@@ -28,8 +28,12 @@ While Codex is mid-turn (thinking or executing tools):
 - Single-turn overrides (`/c54 ...`), standalone slash commands (`/compact`), or messages sent while an approval/ask card is waiting automatically queue until the turn settles.
 
 ## Outbound MCP Tools (Exposed to Codex)
-Every session automatically receives a loopback Streamable HTTP MCP server (`feishu`, secured by a per-boot 256-bit random Bearer token and routed per `appId` + `chatId` via `OutboundRouteMatcher` so concurrent multi-bot turns never cross-post):
+Every session automatically receives a loopback Streamable HTTP MCP server (`feishu`, secured by a per-boot 256-bit random Bearer token and routed per `appId` + `chatId` via `OutboundRouteMatcher` so concurrent multi-bot turns never cross-post; `ENABLE_MCP=0` only disables extra `.env` session MCP servers and leaves this built-in server enabled).
 
-- `send_file({ file_path, voice, text })`: Sends images (≤10 MB) as native image messages, files (≤25 MB) as attachments, or audio with `voice: true` transcoded to `.opus` via `ffmpeg` (with optional transcript text).
-- `rename_session({ title })`: Lets Codex name the conversation automatically and syncs `session/set_title`.
-- `buzz_user({ text })`: Triggers an in-app Feishu urgent banner + sound (requires `im:message.urgent` scope).
+In `OutboundMcpServer`, `send_file` is always exposed while `rename_session` and `buzz_user` are conditionally registered when their callbacks are supplied (the default bridge entrypoint `src/index.js` registers all three). All tools declare explicit boolean MCP Tool Annotations:
+
+| Tool | Exposure | `readOnlyHint` | `destructiveHint` | `idempotentHint` | `openWorldHint` | Behavior & Scope |
+|---|---|:---:|:---:|:---:|:---:|---|
+| `send_file({ file_path, voice, text })` | Default (always registered) | `false` | `false` | `false` | `true` | Sends images (≤10 MB) as native image messages, files (≤25 MB) as attachments, or audio with `voice: true` transcoded to `.opus` via `ffmpeg` (with optional transcript text). Calls external Feishu API; repeated calls resend. |
+| `rename_session({ title })` | Conditional (`renameSession` callback; enabled by default in `src/index.js`) | `false` | `false` | `true` | `false` | Updates local `SessionStore` title and syncs local `codex-acp` via `session/set_title`. Local state only (no external Feishu API call); idempotent for the same title. |
+| `buzz_user({ text })` | Conditional (`buzzUser` callback; enabled by default in `src/index.js`; requires `im:message.urgent`) | `false` | `false` | `false` | `true` | Sends an in-app Feishu urgent banner + sound via Feishu API; repeated calls alert again. |

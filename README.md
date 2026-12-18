@@ -16,6 +16,12 @@
 </p>
 
 <p align="center">
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/shoxiy-danny-codex-feishu-pj2fgn?v=48dc9599e8346d5b6bd452a381c945ec)](https://m8ven.ai/mcp/shoxiy-danny-codex-feishu-pj2fgn?s=readme)
+
+</p>
+
+<p align="center">
   <a href="#中文">中文</a> ·
   <a href="#why">对比</a> ·
   <a href="#who">适合谁</a> ·
@@ -138,10 +144,13 @@
 - `/resume`（或 `/sessions`）列出历史会话（每页 8 条原地翻页），清晰标出来源 Bot 与当前占用态，硬拦截跨窗口抢占同一条运行中会话。
 
 #### 10. 内嵌回环出站 MCP 外设三件套（单端点零串台）
-桥启动时在 `127.0.0.1` 随机端口起一个零依赖 Streamable HTTP MCP 服务（每次启动生成 256-bit 随机 Bearer 令牌，按 ACP 标准数组 headers 注入，并通过 `OutboundRouteMatcher` 按 `sessionId` + 参数精确还原调用方 Bot 与会话，彻底杜绝多 Bot 并发串发）：
-- **`send_file`**：图片（≤10MB）发原生图片消息；报告/HTML/PDF/压缩包（≤25MB）发文件附件；音频带 `voice: true` 时经 `ffmpeg` 转 `.opus` 发语音消息，并可附带文字原文。
-- **`rename_session`**：让 Codex 在定题或收尾时自己给飞书会话起短标题，并同步调用 `session/set_title`。
-- **`buzz_user`**：长任务结束或用户交代「做好叫我」时触发飞书应用内横幅 + 铃声加急（同时内置 ≥5 分钟长任务自动加急）。
+桥启动时在 `127.0.0.1` 随机端口起一个零依赖 Streamable HTTP MCP 服务（每次启动生成 256-bit 随机 Bearer 令牌，按 ACP 标准数组 headers 注入，并通过 `OutboundRouteMatcher` 按 `sessionId` + 参数精确还原调用方 Bot 与会话，彻底杜绝多 Bot 并发串发）。在 `OutboundMcpServer` 中，`send_file` 为默认必暴露工具，`rename_session` 与 `buzz_user` 按回调条件注册（主程序 `src/index.js` 默认全部启用；`ENABLE_MCP=0` 仅关闭 `.env` 额外会话级 MCP，不影响此内置出站服务）。全部工具均声明完整的 MCP 标准 4 项布尔注解（Tool Annotations）：
+
+| 工具 | 暴露条件 | `readOnlyHint` | `destructiveHint` | `idempotentHint` | `openWorldHint` | 能力与行为边界 |
+|---|---|:---:|:---:|:---:|:---:|---|
+| `send_file` | 默认暴露 | `false` | `false` | `false` | `true` | 图片（≤10MB）发原生图片；文件（≤25MB）发附件；音频 `voice: true` 经 `ffmpeg` 转 `.opus` 发语音并可附文字。调用外部飞书 API，重复调用会重复发送。 |
+| `rename_session` | `renameSession` 回调启用（主程序默认启用） | `false` | `false` | `true` | `false` | 修改本地会话标题并同步本地 `codex-acp` `session/set_title`；仅改本地状态、不调用飞书远端 API，同名重复设置幂等。 |
+| `buzz_user` | `buzzUser` 回调启用（主程序默认启用，需 `im:message.urgent`） | `false` | `false` | `false` | `true` | 调用飞书应用内加急 API 弹横幅并响铃（同时内置 ≥5 分钟长任务自动加急）；重复调用会多次提醒。 |
 
 #### 11. 双向富媒体与引用消息全打通
 - **入站视觉原生直通**：单图及飞书富文本（`post`）内嵌图片自动嗅探 MIME 并以 ACP `image` 块喂给模型原生视觉；富文本里的附件一并捞取不漏收。
@@ -150,7 +159,7 @@
 - **可选语音转写**：配置 `TRANSCRIBE_MCP_URL` 即可自动把飞书语音消息转文字（本机回环直传路径，远程自动携带 `TRANSCRIBE_MCP_TOKEN` 先 `POST /files` 上传）；未配置时平滑降级为传递本地 `.opus` 路径，不阻塞对话。
 
 #### 12. 生产级常驻、空闲自愈与带遗言自重启
-- **三层单实例防护**：Linux `systemd --user`（`KillMode=control-group`，停服同步收走 `codex-acp` 子进程）+ 应用层 `O_EXCL` PID 文件锁 + 启动时清理 `PPID=1` 孤儿 `codex-acp`（绝不误伤交互终端里的 `codex`）。
+- **三层单实例防护**：Linux `systemd --user`（`KillMode=control-group`，停服同步收走 `codex-acp` 子进程）+ 应用层 `O_EXCL` PID 文件锁（Node.js 原生 `process.kill(pid, 0)` 存活探测）+ 启动时清理 `PPID=1` 孤儿 `codex-acp`（Linux 原生读取 `/proc` 零子进程，非 Linux 平台通过无 Shell 的 `execFileSync('ps', ...)` 兜底，绝不误伤交互终端里的 `codex`）。
 - **空闲回收 + 无感恢复**：空闲 30 分钟自动 `session/close` 释放内存，映射持久保存在 `logs/sessions.json`，下次说话经 `session/load` 自动接回历史并还原模型与思考强度。
 - **带遗言自重启**：`bash scripts/restart-bridge.sh "重启后继续核查回归结果"` 先对全部 `src/*.js` 做语法预检，原子写入 10 分钟过期的续跑遗言，再通过 `systemd-run --user` 在独立 cgroup 内重启，新进程拉起后发青色「codex 已重启」卡片并自动把遗言投进原会话继续干活。
 
@@ -272,9 +281,9 @@ It spawns the official [`@agentclientprotocol/codex-acp`](https://github.com/age
 7. **Single-Turn Override (`/<alias> <task>`) + Grouped `/model` + Dynamic `/effort`** — Use a fast daily model, then type `/c54 audit this lock implementation` to boost to `gpt-5.4-codex` at its highest effort for one turn and automatically revert afterward. `/model` groups Codex / GPT / Reasoning cleanly; `/effort` queries dynamic `reasoning_effort` tiers and carries preferences across switches, `/clear`, `/resume`, and restarts.
 8. **Native ACP Interactive Ask Cards (`elicitation/create`)** — Wide Schema 2.0 cards with embedded preceding context, full non-truncated option descriptions, native multi-select checkboxes, custom input or direct chat replies, and locked result cards preserving all original choices.
 9. **Multi-Bot Single Process & Anti-Hijack `/resume`** — Host 1–4 independent Feishu/Lark apps on one bridge + one `codex-acp` process, strictly isolated per `appId::chatId`, with 8-per-page paginated `/resume` and cross-bot session lock protection.
-10. **Built-in Loopback Outbound MCP (`send_file` / `rename_session` / `buzz_user`)** — Localhost random-port Streamable HTTP MCP secured by a per-boot 256-bit Bearer token and routed per `sessionId` via `OutboundRouteMatcher` so concurrent multi-bot turns never cross-post.
+10. **Built-in Loopback Outbound MCP (`send_file` / `rename_session` / `buzz_user`)** — Localhost random-port Streamable HTTP MCP secured by a per-boot 256-bit Bearer token and routed per `sessionId` via `OutboundRouteMatcher` so concurrent multi-bot turns never cross-post. `send_file` is always exposed while `rename_session` and `buzz_user` register conditionally when their callbacks are configured (all three enabled in the default bridge entrypoint); every tool declares all four boolean MCP Tool Annotations (see [docs/commands.md](docs/commands.md)).
 11. **Full Inbound Media & Reply Context** — Direct ACP native vision for single and rich-text (`post`) images, automatic inlining for text/code files ≤512KB, Feishu quoted-message context resolution, and optional local/remote HTTP MCP voice transcription (`TRANSCRIBE_MCP_URL`).
-12. **Daemon-Ready & Self-Restart with Continue Prompt** — Three-layer single-instance guard (`systemd` `KillMode=control-group` + `O_EXCL` PID lock + orphan cleanup), 30-minute idle eviction with transparent `session/load`, syntax-checked detached self-restart (`scripts/restart-bridge.sh "next step"`), and one-command Linux/macOS service installation (`npm run install:service`).
+12. **Daemon-Ready & Self-Restart with Continue Prompt** — Three-layer single-instance guard (`systemd` `KillMode=control-group` + `O_EXCL` PID lock with native `process.kill(pid, 0)` checks + shell-free orphan cleanup via native `/proc` on Linux and `execFileSync('ps', ...)` fallback on non-Linux), 30-minute idle eviction with transparent `session/load`, syntax-checked detached self-restart (`scripts/restart-bridge.sh "next step"`), and one-command Linux/macOS service installation (`npm run install:service`).
 
 ### Quick Start
 
