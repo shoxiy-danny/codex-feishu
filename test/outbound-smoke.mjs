@@ -87,6 +87,15 @@ try {
     assert.equal(list.status, 200)
     assert.equal(list.json.result.tools.length, 1)
     assert.equal(list.json.result.tools[0].name, 'send_file')
+    assert.deepEqual(list.json.result.tools[0].annotations, {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true,
+    })
+    for (const k of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) {
+      assert.equal(typeof list.json.result.tools[0].annotations[k], 'boolean', `send_file.${k} 必须为 boolean`)
+    }
   })
 
   await test('tools/call 按 URL 的 chatId 精准隔离投递', async () => {

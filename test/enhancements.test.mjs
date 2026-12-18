@@ -377,6 +377,17 @@ test('OutboundMcpServer 暴露外设三件套并按 chatId 隔离路由 rename_s
     }
     const list = await post({ jsonrpc: '2.0', id: 1, method: 'tools/list' })
     assert.deepEqual(list.result.tools.map((t) => t.name), ['send_file', 'rename_session', 'buzz_user'])
+    const expectedAnnotations = {
+      send_file: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+      rename_session: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      buzz_user: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+    }
+    for (const tool of list.result.tools) {
+      assert.deepEqual(tool.annotations, expectedAnnotations[tool.name], `${tool.name} annotations 应完整匹配`)
+      for (const key of ['readOnlyHint', 'destructiveHint', 'idempotentHint', 'openWorldHint']) {
+        assert.equal(typeof tool.annotations[key], 'boolean', `${tool.name}.${key} 必须为 boolean`)
+      }
+    }
 
     const r1 = await post({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'rename_session', arguments: { title: '改造飞书体验' } } })
     assert.equal(r1.result.isError, false)

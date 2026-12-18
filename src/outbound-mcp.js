@@ -236,6 +236,12 @@ const SEND_FILE_TOOL = {
     },
     required: ['file_path'],
   },
+  annotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true,
+  },
 }
 
 const RENAME_SESSION_TOOL = {
@@ -251,6 +257,12 @@ const RENAME_SESSION_TOOL = {
       },
     },
     required: ['title'],
+  },
+  annotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: true,
+    openWorldHint: false,
   },
 }
 
@@ -269,6 +281,12 @@ const BUZZ_USER_TOOL = {
       },
     },
     required: [],
+  },
+  annotations: {
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true,
   },
 }
 
